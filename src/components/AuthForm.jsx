@@ -33,7 +33,7 @@ const AuthForm = ({ onAuthSuccess, onClose }) => {
         resetForm();
         onClose();
       } else {
-        setError(data.error || "Something went wrong. Please try again.");
+        setError(data.details || data.error || "Something went wrong. Please try again.");
       }
     } catch {
       setError("Network error. Please try again.");
