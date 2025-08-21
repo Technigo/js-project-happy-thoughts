@@ -227,7 +227,7 @@ function ThoughtCard({
         <div
           style={{ color: '#888', fontSize: '0.95rem', marginBottom: '0.5rem' }}
         >
-          by {createdBy.email}
+          by {createdBy.email.split('@')[0]}
         </div>
       )}
       <CardContent>
