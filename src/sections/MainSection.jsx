@@ -52,26 +52,41 @@ export const MainSection = ({
     fetchData(1);
   }, [fetchData]);
 
-  // infinite scroll
+  // infinite scroll — DO NOT attach while login/register is open
   useEffect(() => {
+    if (showLogin || showRegister) return; // guard
+
     const handleScroll = () => {
-      if (
+      const nearBottom =
         window.scrollY + window.innerHeight >=
-          document.documentElement.scrollHeight - 100 &&
-        hasMore &&
-        !loading
-      ) {
+        document.documentElement.scrollHeight - 100;
+
+      if (nearBottom && hasMore && !loading) {
         setPage((p) => p + 1);
       }
     };
-    window.addEventListener("scroll", handleScroll);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [hasMore, loading]);
+  }, [hasMore, loading, showLogin, showRegister]);
 
   // fetch on page bump
   useEffect(() => {
     if (page > 1) fetchData(page);
   }, [page, fetchData]);
+
+  const openLogin = () => {
+    setShowLogin((v) => !v);
+    setShowRegister(false);
+    // Ensure form is visible on mobile after reflow/keyboard movement
+    setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 0);
+  };
+
+  const openRegister = () => {
+    setShowRegister((v) => !v);
+    setShowLogin(false);
+    setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 0);
+  };
 
   const logout = () => {
     localStorage.removeItem("accessToken");
@@ -82,26 +97,21 @@ export const MainSection = ({
     setPage(1);
     setHasMore(true);
     setLoading(true);
-    fetchData(); // reload fresh thoughts
+    window.scrollTo({ top: 0 });
+    fetchData(1); // reload fresh thoughts
   };
 
   return (
     <main className="w-full sm:w-[500px] mx-auto grid grid-cols-1 gap-[40px] mt-[40px] mb-[50px]">
       <div className="flex justify-center gap-4">
         <button
-          onClick={() => {
-            setShowLogin(!showLogin);
-            setShowRegister(false);
-          }}
+          onClick={openLogin}
           className="bg-black text-white px-4 py-2 rounded-full text-sm"
         >
           {showLogin ? "Close Login" : "Login"}
         </button>
         <button
-          onClick={() => {
-            setShowRegister(!showRegister);
-            setShowLogin(false);
-          }}
+          onClick={openRegister}
           className="bg-black text-white px-4 py-2 rounded-full text-sm"
         >
           {showRegister ? "Close Register" : "Register"}
