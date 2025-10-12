@@ -4,7 +4,7 @@ import { BASE_URL } from "../api";
 // Simple email regex: basic format check
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export const RegisterForm = ({ setAccessToken, setUserId }) => {
+export const RegisterForm = ({ setAccessToken, setUserId } = {}) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({

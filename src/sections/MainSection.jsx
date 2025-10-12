@@ -129,7 +129,9 @@ export const MainSection = ({
       {showLogin && (
         <LoginForm setAccessToken={setAccessToken} setUserId={setUserId} />
       )}
-      {showRegister && <RegisterForm />}
+      {showRegister && (
+        <RegisterForm setAccessToken={setAccessToken} setUserId={setUserId} />
+      )}
 
       {!showLogin && !showRegister && (
         <>
