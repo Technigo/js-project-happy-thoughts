@@ -43,7 +43,7 @@ export const LoginForm = ({ setAccessToken, setUserId }) => {
       <label className="text-sm">
         Email
         <input
-          type="text"
+          type="email"
           className="bg-white p-[10px] w-full pb-[30px] border-1 border-bordergrey text-[16px]"
           value={email}
           onChange={(e) => setEmail(e.target.value)}

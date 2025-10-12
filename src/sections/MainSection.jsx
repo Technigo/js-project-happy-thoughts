@@ -103,7 +103,7 @@ export const MainSection = ({
 
   return (
     <main className="w-full sm:w-[500px] mx-auto grid grid-cols-1 gap-[40px] mt-[40px] mb-[50px]">
-      <div className="flex justify-center gap-4">
+      <div className="flex justify-center gap-4 !visible">
         <button
           onClick={openLogin}
           className="bg-black text-white px-4 py-2 rounded-full text-sm"
