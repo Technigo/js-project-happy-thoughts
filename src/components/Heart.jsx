@@ -1,4 +1,4 @@
-import { API_URL, BASE_URL } from "../API";
+import { API_URL, BASE_URL } from "../api.js";
 
 export const Heart = ({ id, hearts, setThoughts, accessToken }) => {
   const handleLike = async () => {

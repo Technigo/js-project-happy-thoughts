@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { API_URL, BASE_URL } from "../api";
+import { API_URL, BASE_URL } from "../api.js";
 
 export const LoginForm = ({ setAccessToken, setUserId }) => {
   const [email, setEmail] = useState("");
