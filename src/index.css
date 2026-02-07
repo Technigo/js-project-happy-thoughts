@@ -1,3 +1,7 @@
-:root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  background-color: #ffe6ec;
+  font-family: "Roboto Mono", monospace;
 }
